@@ -1,6 +1,11 @@
 import CharacterCard from './CharacterCard'
+import type { Character } from '../types/character'
 
-function CharacterList({ personajes }) {
+interface CharacterListProps {
+  personajes: Character[]
+}
+
+function CharacterList({ personajes }: CharacterListProps) {
   return (
     <div className="cards-grid">
       {personajes.map((personaje) => (

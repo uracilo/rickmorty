@@ -1,6 +1,11 @@
 # Convertir la app en PWA
 
-Guía paso a paso para transformar este proyecto React + Vite en una **Progressive Web App (PWA)** instalable y con soporte offline.
+Guía paso a paso para transformar este proyecto **React + TypeScript + Vite** en una **Progressive Web App (PWA)** instalable y con soporte offline.
+
+**Repositorio:** [uracilo/rickmorty](https://github.com/uracilo/rickmorty)  
+**URL en producción:** `https://uracilo.github.io/rickmorty/`
+
+**Documentación relacionada:** [README.md](./README.md) · [CONCEPTOS.md](./CONCEPTOS.md) · [GITHUB_PAGES.md](./GITHUB_PAGES.md)
 
 ---
 
@@ -20,11 +25,13 @@ npm install -D vite-plugin-pwa
 
 ---
 
-## Paso 2: Configurar `vite.config.js`
+## Paso 2: Configurar `vite.config.ts`
 
 Importa y agrega el plugin `VitePWA` con la configuración básica:
 
-```js
+```ts
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
@@ -80,13 +87,19 @@ Puedes usar herramientas como [RealFaviconGenerator](https://realfavicongenerato
 
 ## Paso 4: Registrar el Service Worker
 
-En `src/main.jsx`, registra el service worker después de montar la app:
+En `src/main.tsx`, registra el service worker al inicio del archivo:
 
-```jsx
+```tsx
 import { registerSW } from 'virtual:pwa-register'
 
 registerSW({ immediate: true })
 ```
+
+> Si TypeScript marca error en `virtual:pwa-register`, agrega en `src/vite-env.d.ts`:
+> ```ts
+> /// <reference types="vite/client" />
+> /// <reference types="vite-plugin-pwa/client" />
+> ```
 
 ---
 
@@ -195,9 +208,9 @@ O agrega una página `offline.html` en `public/` y configúrala como fallback.
 | Paso | Acción |
 |---|---|
 | 1 | `npm install -D vite-plugin-pwa` |
-| 2 | Configurar `VitePWA` en `vite.config.js` |
+| 2 | Configurar `VitePWA` en `vite.config.ts` |
 | 3 | Crear iconos en `public/` |
-| 4 | Registrar service worker en `main.jsx` |
+| 4 | Registrar service worker en `main.tsx` |
 | 5 | Agregar meta tags en `index.html` |
 | 6 | Configurar caché con Workbox |
 | 7 | Probar con `npm run build && npm run preview` |

@@ -1,8 +1,11 @@
 # Publicar en GitHub Pages
 
-Guía paso a paso para publicar este proyecto de React + Vite en GitHub Pages usando la cuenta **uracilo**.
+Guía paso a paso para publicar este proyecto de **React + TypeScript + Vite** en GitHub Pages usando la cuenta **uracilo**.
 
+**Repositorio:** [uracilo/rickmorty](https://github.com/uracilo/rickmorty)  
 **URL final:** `https://uracilo.github.io/rickmorty/`
+
+**Documentación relacionada:** [README.md](./README.md) · [CONCEPTOS.md](./CONCEPTOS.md) · [PWA.md](./PWA.md)
 
 ---
 
@@ -10,6 +13,7 @@ Guía paso a paso para publicar este proyecto de React + Vite en GitHub Pages us
 
 - Tener el proyecto en GitHub (repositorio `uracilo/rickmorty`)
 - Node.js `20.19+` o `22.12+` instalado localmente (solo para probar el build)
+- TypeScript incluido en el proyecto (`npm run build` valida tipos con `tsc -b`)
 - Cuenta de GitHub con acceso al repositorio
 
 ---
@@ -52,7 +56,7 @@ git push origin main
 El archivo `.github/workflows/deploy.yml` ya está configurado. Cada vez que hagas `push` a la rama `main`, GitHub:
 
 1. Instala las dependencias (`npm ci`)
-2. Construye el proyecto (`npm run build`)
+2. Valida TypeScript y construye el proyecto (`npm run build` → `tsc -b && vite build`)
 3. Publica la carpeta `dist` en GitHub Pages
 
 Para ver el progreso del despliegue:
@@ -79,11 +83,14 @@ Si no carga de inmediato, espera unos minutos y recarga. GitHub Pages puede tard
 
 ## Configuración importante de Vite
 
-Para que los assets (JS, CSS, imágenes) carguen correctamente en GitHub Pages, el proyecto tiene configurado el `base` en `vite.config.js`:
+Para que los assets (JS, CSS, imágenes) carguen correctamente en GitHub Pages, el proyecto tiene configurado el `base` en `vite.config.ts`:
 
-```js
+```ts
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
 export default defineConfig({
-  base: '/rickmorty/',  // debe coincidir con el nombre del repositorio
+  base: '/rickmorty/', // debe coincidir con el nombre del repositorio
   plugins: [react()],
 })
 ```
@@ -122,11 +129,12 @@ Ve a **Actions** para confirmar que el despliegue terminó correctamente.
 ## Solución de problemas
 
 **Página en blanco o sin estilos**
-- Verifica que `base: '/rickmorty/'` en `vite.config.js` coincida con el nombre del repositorio
+- Verifica que `base: '/rickmorty/'` en `vite.config.ts` coincida con el nombre del repositorio
 - Revisa la consola del navegador (F12) por errores 404 en assets
 
 **Workflow falla en GitHub Actions**
 - Entra a **Actions** y abre el job fallido para ver el error
+- Si falla en `tsc -b`, hay errores de TypeScript que debes corregir antes de desplegar
 - Asegúrate de que **Pages** esté configurado con source **GitHub Actions**
 
 **Error de permisos en el workflow**

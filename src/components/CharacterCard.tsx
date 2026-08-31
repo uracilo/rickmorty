@@ -1,4 +1,10 @@
-function CharacterCard({ personaje }) {
+import type { Character } from '../types/character'
+
+interface CharacterCardProps {
+  personaje: Character
+}
+
+function CharacterCard({ personaje }: CharacterCardProps) {
   return (
     <div className="card">
       <img src={personaje.image} alt={personaje.name} />

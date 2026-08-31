@@ -1,16 +1,18 @@
-# Rick and Morty — React + Vite
+# Rick and Morty — React + TypeScript + Vite
 
 App que consume la [Rick and Morty API](https://rickandmortyapi.com/) y muestra personajes en tarjetas.
 
 > **Publicar en internet:** consulta [GITHUB_PAGES.md](./GITHUB_PAGES.md) para los pasos de despliegue con GitHub Pages.
 >
 > **Convertir en PWA:** consulta [PWA.md](./PWA.md) para los pasos de Progressive Web App.
+>
+> **Aprender la arquitectura:** consulta [CONCEPTOS.md](./CONCEPTOS.md) para entender componentes, hooks y servicios.
 
 ---
 
 ## Requisitos
 
-Este proyecto usa **Vite 8** y **React 19**. Para que funcione necesitas:
+Este proyecto usa **Vite 8**, **React 19** y **TypeScript**. Para que funcione necesitas:
 
 | Herramienta | Versión mínima recomendada |
 |---|---|
@@ -85,8 +87,8 @@ Si alguno no se reconoce, cierra y vuelve a abrir la terminal, o reinicia el equ
 Si quieres replicar este proyecto en otra carpeta:
 
 ```bash
-# 1. Crear carpeta e inicializar proyecto React con Vite
-npm create vite@latest rickmorty -- --template react
+# 1. Crear carpeta e inicializar proyecto React + TypeScript con Vite
+npm create vite@latest rickmorty -- --template react-ts
 
 # 2. Entrar a la carpeta
 cd rickmorty
@@ -101,10 +103,12 @@ Esto genera la estructura base:
 rickmorty/
 ├── index.html
 ├── package.json
-├── vite.config.js
+├── tsconfig.json
+├── tsconfig.app.json
+├── vite.config.ts
 └── src/
-    ├── main.jsx        # Punto de entrada de React
-    ├── App.jsx         # Componente principal
+    ├── main.tsx        # Punto de entrada de React
+    ├── App.tsx         # Componente principal
     ├── App.css         # Estilos del componente
     └── index.css       # Estilos globales
 ```
@@ -119,10 +123,28 @@ Crea la carpeta de componentes:
 mkdir src/components
 ```
 
-### `src/components/CharacterCard.jsx`
+### `src/types/character.ts`
 
-```jsx
-function CharacterCard({ personaje }) {
+```ts
+export interface Character {
+  id: number
+  name: string
+  status: string
+  species: string
+  image: string
+}
+```
+
+### `src/components/CharacterCard.tsx`
+
+```tsx
+import type { Character } from '../types/character'
+
+interface CharacterCardProps {
+  personaje: Character
+}
+
+function CharacterCard({ personaje }: CharacterCardProps) {
   return (
     <div className="card">
       <img src={personaje.image} alt={personaje.name} />
@@ -136,47 +158,17 @@ function CharacterCard({ personaje }) {
 export default CharacterCard
 ```
 
-### `src/App.jsx`
+### `src/App.tsx`
 
-```jsx
-import { useEffect, useState } from 'react'
-import CharacterCard from './components/CharacterCard'
+```tsx
+import CharactersSection from './components/CharactersSection'
 import './App.css'
 
-async function obtenerPersonajes() {
-  const response = await fetch('https://rickandmortyapi.com/api/character')
-  const data = await response.json()
-  return data.results
-}
-
 function App() {
-  const [personajes, setPersonajes] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    obtenerPersonajes()
-      .then((results) => {
-        setPersonajes(results)
-        setLoading(false)
-      })
-      .catch((err) => {
-        setError(err.message)
-        setLoading(false)
-      })
-  }, [])
-
-  if (loading) return <p className="message">Cargando personajes...</p>
-  if (error) return <p className="message error">Error: {error}</p>
-
   return (
     <main id="main-container">
       <h1>Rick and Morty</h1>
-      <div className="cards-grid">
-        {personajes.map((personaje) => (
-          <CharacterCard key={personaje.id} personaje={personaje} />
-        ))}
-      </div>
+      <CharactersSection />
     </main>
   )
 }
@@ -217,6 +209,7 @@ npm run lint     # Revisa el código con Oxlint
 |---|---|
 | react | ^19.2.8 |
 | react-dom | ^19.2.8 |
+| typescript | ^5.x |
 | vite | ^8.2.2 |
 | @vitejs/plugin-react | ^6.1.0 |
 
