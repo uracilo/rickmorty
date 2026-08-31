@@ -1,0 +1,64 @@
+#main-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#main-container h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #97ce4c;
+}
+
+.message {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+}
+
+.message.error {
+  color: #e74c3c;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #1a1a2e;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.card h3 {
+  margin: 0.75rem 1rem 0.25rem;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.card .species {
+  margin: 0 1rem;
+  color: #97ce4c;
+  font-size: 0.9rem;
+}
+
+.card .status {
+  margin: 0.25rem 1rem 1rem;
+  color: #aaa;
+  font-size: 0.85rem;
+}
