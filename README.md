@@ -3,6 +3,8 @@
 App que consume la [Rick and Morty API](https://rickandmortyapi.com/) y muestra personajes en tarjetas.
 
 > **Publicar en internet:** consulta [GITHUB_PAGES.md](./GITHUB_PAGES.md) para los pasos de despliegue con GitHub Pages.
+>
+> **Convertir en PWA:** consulta [PWA.md](./PWA.md) para los pasos de Progressive Web App.
 
 ---
 
