@@ -1,3 +1,4 @@
+import Grid from '@mui/material/Grid'
 import CharacterCard from './CharacterCard'
 import type { Character } from '../types/character'
 
@@ -7,11 +8,13 @@ interface CharacterListProps {
 
 function CharacterList({ personajes }: CharacterListProps) {
   return (
-    <div className="cards-grid">
+    <Grid container spacing={3}>
       {personajes.map((personaje) => (
-        <CharacterCard key={personaje.id} personaje={personaje} />
+        <Grid key={personaje.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <CharacterCard personaje={personaje} />
+        </Grid>
       ))}
-    </div>
+    </Grid>
   )
 }
 
